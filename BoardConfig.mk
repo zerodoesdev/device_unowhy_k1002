@@ -52,26 +52,35 @@ TARGET_SCREEN_DENSITY := 160
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2
 BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 BOARD_KERNEL_CMDLINE += androidboot.init_fatal_reboot_target=recovery
+BOARD_BOOTIMG_HEADER_VERSION := 1
 BOARD_KERNEL_BASE := 0x40078000
 BOARD_KERNEL_OFFSET := 0x00008000
 BOARD_KERNEL_PAGESIZE := 2048
 BOARD_KERNEL_TAGS_OFFSET := 0x13f88000
 BOARD_RAMDISK_OFFSET := 0x14f88000
 BOARD_KERNEL_IMAGE_NAME := kernel
-BOARD_INCLUDE_RECOVERY_DTBO := true
-BOARD_BOOTIMG_HEADER_VERSION := 1
 
-BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
+# Prebuilt kernel + DTB
 TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)/prebuilt/kernel
+TARGET_FORCE_PREBUILT_KERNEL := true
+
+# Use DTB in boot image (required for prebuilt DTB)
+BOARD_INCLUDE_DTB_IN_BOOTIMG := true
+
+# DTB directory for mkbootimg
+BOARD_PREBUILT_DTBIMAGE_DIR := $(DEVICE_PATH)/prebuilt/dtb
+
+# DTBO
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
 
 BOARD_MKBOOTIMG_ARGS += --ramdisk_offset $(BOARD_RAMDISK_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --tags_offset $(BOARD_KERNEL_TAGS_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOTIMG_HEADER_VERSION)
 
+# Kernel headers for building modules
 TARGET_KERNEL_SOURCE := kernel/unowhy/k1002-headers
 TARGET_KERNEL_CONFIG := k1002_defconfig
-TARGET_FORCE_PREBUILT_KERNEL := true
+
 
 # Network Routing
 TARGET_IGNORES_FTP_PPTP_CONNTRACK_FAILURE := true
@@ -110,7 +119,7 @@ TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 
 # SEPolicy
 SELINUX_IGNORE_NEVERALLOWS := true
-include device/mediatek/sepolicy_vndr/SEPolicy.mk
+#include device/mediatek/sepolicy_vndr/SEPolicy.mk
 
 # SPL
 VENDOR_SECURITY_PATCH := 2019-07-05
